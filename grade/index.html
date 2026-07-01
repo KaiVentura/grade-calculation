@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KeyTech Grade Calculation System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .navbar {
+            width: 100%;
+            background: #9f7200; 
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #ffffff; 
+            object-fit: cover;
+        }
+
+        .system-name {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        .main-content {
+            padding: 40px 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .grade-container {
+            width: 100%;
+            max-width: 750px;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #0f172a;
+            font-size: 28px;
+        }
+
+        .form-group {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            font-size: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: #3b82f6;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            opacity: 0.9;
+        }
+
+        .btn-add { background: #3b82f6; }        
+        .btn-filter { background: #ef4444; }    
+        .btn-reset { background: #64748b; }     
+
+        hr {
+            margin: 25px 0;
+            border: 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        h3 {
+            margin-bottom: 15px;
+            color: #334155;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        table th {
+            background: #0f172a;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        table td {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 12px;
+        }
+
+        .failing-row {
+            color: #ef4444;
+            font-weight: bold;
+            background: #fef2f2;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .table-wrapper table {
+            min-width: 700px;
+        }
+
+        .status-pass { background: #dcfce7; color: #15803d; }
+        .status-fail { background: #fee2e2; color: #b91c1c; }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                padding: 15px 20px;
+            }
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .grade-container {
+                padding: 20px;
+                border-radius: 14px;
+            }
+
+            .form-group {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            table th,
+            table td {
+                padding: 10px 8px;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">
+        <img class="nav-logo" src="keytech.png" alt="Logo">
+        <span class="system-name">KeyTech Portal</span>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">← Back to Dashboard</a>
+    </div>
+</nav>
+
+<div class="main-content">
+    <div class="grade-container">
+        <h2>Student Grade Calculator</h2>
+
+        <div class="form-group">
+            <input type="text" id="studentName" placeholder="Student Full Name (e.g., John Doe)">
+            <input type="number" id="midtermGrade" placeholder="Midterm Grade" min="0" max="100">
+            <input type="number" id="finalGrade" placeholder="Final Grade" min="0" max="100">
+        </div>
+
+        <div class="actions">
+            <button class="btn-add" id="addBtn">Calculate & Record</button>
+            <button class="btn-filter" id="filterBtn">Show Failing Only (&lt; 75)</button>
+            <button class="btn-reset" id="resetBtn">Show All Students</button>
+        </div>
+
+        <hr>
+
+        <h3>Student Grade Registry</h3>
+        <div class="table-wrapper">
+            <table id="gradeTable">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Midterm</th>
+                        <th>Final</th>
+                        <th>Final Average</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+
+let gradeDatabase = [
+    { name: "Alice Smith", midterm: 88, final: 92 },
+    { name: "Bob Johnson", midterm: 70, final: 72 },
+    { name: "Charlie Brown", midterm: 65, final: 68 }
+];
+
+
+const displayGrades = function(itemsToDisplay) {
+    const tbody = document.querySelector("#gradeTable tbody");
+    tbody.innerHTML = "";
+
+  
+    for (let i = 0; i < itemsToDisplay.length; i++) {
+        let currentStudent = itemsToDisplay[i];
+        let average = (currentStudent.midterm + currentStudent.final) / 2;
+        let finalRemarks = "";
+        let rowClass = "";
+        let badgeClass = "";
+
+        
+        if (average >= 75) {
+            finalRemarks = "Passed";
+            rowClass = "";
+            badgeClass = "status-pass";
+        } else {
+            finalRemarks = "Failed";
+            rowClass = "failing-row";
+            badgeClass = "status-fail";
+        }
+
+
+        tbody.innerHTML += `
+            <tr class="${rowClass}">
+                <td>${currentStudent.name}</td>
+                <td>${currentStudent.midterm.toFixed(1)}</td>
+                <td>${currentStudent.final.toFixed(1)}</td>
+                <td>${average.toFixed(1)}</td>
+                <td>
+                    <span class="status-badge ${badgeClass}">
+                        ${finalRemarks}
+                    </span>
+                </td>
+            </tr>
+        `;
+    }
+};
+
+
+document.getElementById("addBtn").addEventListener("click", function() {
+    const name = document.getElementById("studentName").value.trim();
+    const midterm = parseFloat(document.getElementById("midtermGrade").value);
+    const final = parseFloat(document.getElementById("finalGrade").value);
+
+
+    if (!name || isNaN(midterm) || isNaN(final) || midterm < 0 || midterm > 100 || final < 0 || final > 100) {
+        alert("Please provide a valid name and input grades between 0 and 100.");
+        return;
+    }
+
+    const calculatedAvg = (midterm + final) / 2;
+    let explicitRemarks = "";
+
+
+    if (calculatedAvg >= 75) {
+        explicitRemarks = "Passed";
+    } else {
+        explicitRemarks = "Failed";
+    }
+
+    const newGradePayload = {
+        dateAdded: new Date().toLocaleString(),
+        studentName: name,
+        midtermGrade: midterm,
+        finalGrade: final,
+        finalAverage: calculatedAvg,
+        remarks: explicitRemarks
+    };
+
+
+    gradeDatabase.push({ name: name, midterm: midterm, final: final });
+    displayGrades(gradeDatabase);
+
+    document.getElementById("studentName").value = "";
+    document.getElementById("midtermGrade").value = "";
+    document.getElementById("finalGrade").value = "";
+
+      fetch("https://script.google.com/macros/s/AKfycbywiddzQYsq6YGOHxK3CWqkIokkhcVLxu3QrJ7_-Pf7RWOiNxyBdzvxHeb_Bv1bqMV8/exec", {
+        method: "POST",
+        body: JSON.stringify(newGradePayload),
+        mode: "no-cors"
+    }).then(() => console.log("Grade sheet calculation data synchronized successfully!"))
+      .catch(err => console.error("Network communication failure dropped synchronization: ", err));
+});
+
+
+document.getElementById("filterBtn").addEventListener("click", () => {
+    const failingStudents = gradeDatabase.filter(student => ((student.midterm + student.final) / 2) < 75);
+    displayGrades(failingStudents);
+});
+
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+    displayGrades(gradeDatabase);
+});
+
+
+displayGrades(gradeDatabase);
+</script>
+
+</body>
+</html>
